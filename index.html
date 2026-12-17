@@ -195,7 +195,7 @@ ${c?`<div class="card" style="text-align:center"><div class="sm sub">${due.lengt
 <div class="card sm">Prefer Anki? <button class="chip" style="min-height:40px;padding:6px 12px" data-a="csv">Download my ${L.n} words</button> It is a tab-separated text file Anki can import.</div>
 ${all.length?'<h2>Saved words</h2>'+all.sort((a,b)=>b[1].u-a[1].u).slice(0,30).map(([i,w])=>`<div class="card row"><div class="g"><b>${esc(w.w)}</b> <span class="sub">${esc(w.m)}</span></div><span class="pill">${w.box>=3?'Known':'Learning'}</span><button class="chip" style="min-height:40px;padding:4px 10px" data-a="delw" data-v="${i}" aria-label="Delete ${esc(w.w)}">Delete</button></div>`).join(''):''}`}
 /* ===== SUPABASE: paste your Project URL and publishable key below. Leave both empty to stay local-only. ===== */
-const SB={url:'',key:''};
+const SB={url:'https://gxbdkuuurknorwydbntl.supabase.co',key:'sb_publishable_-ahoHadEsrh8DG1oGxumPQ_fNZ5KAkA'};
 let sb=null,uid=null,syncMsg='';
 const iso=u=>new Date(u||0).toISOString(),ms=x=>Date.parse(x)||0;
 const TB={
