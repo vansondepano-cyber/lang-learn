@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Language Hub: Korean, Japanese, Mandarin</title>
+<meta name="description" content="A hub that maps a 12-month plan for Korean, Japanese and Mandarin to the best free and paid tools, with simple progress tracking.">
+<style>
+:root{--bg:#fbfbf9;--card:#fff;--fg:#1c1d21;--fg2:#53565e;--bd:#dedfe2;--c:#0F6E56;--b:color-mix(in srgb,var(--c) 11%,var(--bg));--ok:#1d7a46;--r:14px;font-size:17px}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#15161a;--card:#1e2025;--fg:#f1f1f3;--fg2:#a9acb4;--bd:#34373e;--ok:#5cc98a}}
+:root[data-t=dark]{--bg:#15161a;--card:#1e2025;--fg:#f1f1f3;--fg2:#a9acb4;--bd:#34373e;--ok:#5cc98a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:1rem/1.5 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;line-height:1.2;margin-bottom:4px}h2{font-size:1.1rem;margin:22px 0 8px}
+p,.sub{color:var(--fg2)}.sm{font-size:.88rem}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin:10px 0}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.wrap{flex-wrap:wrap}.g{flex:1;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1.5px solid var(--bd);background:var(--card);border-radius:99px;padding:9px 16px;min-height:44px}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
+.btn{background:var(--c);color:#fff;border:0;border-radius:12px;padding:14px 18px;min-height:48px;font-weight:600;width:100%}
+.btn.o{background:none;color:var(--fg);border:1.5px solid var(--bd)}.btn.s{width:auto;min-height:44px;padding:9px 14px}
+.ck{width:34px;height:34px;border-radius:10px;border:2px solid var(--c);background:var(--card);flex:none;font-size:1.1rem;color:#fff}
+.ck.on{background:var(--c)}
+.t.done .nm{text-decoration:line-through;opacity:.6}
+.hero{background:var(--b);border-radius:20px;padding:18px;position:relative;overflow:hidden;margin:6px 0 14px}
+.hero .gl{position:absolute;right:8px;top:-18px;font-size:7.5rem;opacity:.14;line-height:1;font-weight:700;color:var(--c)}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--c)}
+.pill{font-size:.8rem;border-radius:99px;padding:2px 10px;background:var(--b);border:1px solid var(--bd);white-space:nowrap}
+.pill.f{border-color:var(--ok)}.pill.p{border-style:dashed}
+a{color:var(--fg);font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:flex;width:100%;max-width:640px}
+nav button{flex:1;border:0;background:none;padding:10px 2px;min-height:60px;color:var(--fg2);font-size:.8rem}
+.hm{display:grid;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(12,1fr);grid-auto-flow:column;gap:3px}.hm i{aspect-ratio:1;border-radius:3px}
+nav button.on{color:var(--fg);font-weight:700;box-shadow:inset 0 3px var(--c)}
+input[type=text],input[type=search],input[type=email],textarea{width:100%;padding:12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--fg);font:inherit}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));max-width:616px;margin:auto;background:var(--fg);color:var(--bg);border-radius:12px;padding:12px 14px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:9}
+#toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;min-height:44px}
+#dlg{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#dlg>div{background:var(--card);border-radius:var(--r);padding:18px;max-width:420px;width:100%}
+.sparkle{font-size:3rem;color:var(--c);line-height:1}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}.sparkle{animation:pl .7s ease-out}@keyframes pl{from{transform:scale(.3) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+</head>
+<body>
+<main id="app"></main>
+<nav><div id="nav"></div></nav>
+<div id="toast" role="status"></div><div id="dlg" role="dialog" aria-modal="true"><div id="dbox"></div></div>
+<script>
+/* ===== STATIC CONTENT (stays in code/JSON, never in the database) ===== */
+const LANGS={
+ korean:{n:'Korean',g:'한',c:'#0F6E56',cls:'Hangul Ranger',h:450,vt:[1000,1750,2250],tgt:'about TOPIK level 3',q:['TOPIK I, level 1','TOPIK I, level 2','TOPIK II'],m:['Hangul & first words','Self-introduction','Everyday nouns & verbs','Past tense & connectors','Wanting, needing, planning','Cause, contrast, comparison','Simultaneous action','Background & description','Reported speech & guessing','Complex sentences','Fluency push','Consolidation']},
+ japanese:{n:'Japanese',g:'日',c:'#534AB7',cls:'Kana Samurai',h:700,vt:[800,1500,3700],tgt:'about JLPT N3',q:['JLPT N5','JLPT N4','JLPT N3'],m:['Hiragana & katakana','First kanji & です/だ','Particles & past tense','Te-form & requests','Conditionals','Comparisons & ability','Potential form','Passive voice','Causative','Keigo introduction','Native reading push','Consolidation']},
+ chinese:{n:'Mandarin',g:'中',c:'#C4421A',cls:'Tone Mage',h:600,vt:[500,1000,2000],tgt:'about HSK 4 (HSK 3.0, 2,000 words)',q:['HSK 1 to 2','HSK 3','HSK 4 to 5'],m:['Tones & pinyin','First characters','是 / 有 / 在','Questions & negation','了: completion, not past','Comparisons with 比','Result complements','Directional complements','把 construction','被 passive','Native reading push','Consolidation']}};
+const SK={script:'Learn the writing',grammar:'Learn something new',vocab:'Review words',listen:'Listen',read:'Read',write:'Write',speak:'Speak',quiz:'Quick quiz'};
+const COST={f:'Free',m:'Free to start',p:'Paid'};
+/* [id, name, url, langs(k/j/c), skill, cost f/m/p, what costs money, levels(0-2), free alternative id, description] */
+const R=[
+['ttmik','Talk To Me In Korean','https://talktomeinkorean.com','k','grammar','f','','012','','Free 10-level grammar course with audio.'],
+['htsk','How To Study Korean','https://www.howtostudykorean.com','k','grammar','f','','012','','Thorough written grammar course with exercises.'],
+['gobilly','Go Billy Korean (YouTube)','https://www.youtube.com/@GoBillyKorean','k','listen','f','','01','','Structured beginner video lessons.'],
+['naver','Naver Dictionary','https://dict.naver.com','k','vocab','f','','012','','The essential Korean dictionary, with audio and examples.'],
+['mirinae','Mirinae','https://mirinae.io','k','grammar','f','','12','','Paste a sentence and see it broken down.'],
+['duru','Durukitab','https://durumiai.com/durukitab','k','read','f','','01','','Free graded children’s stories.'],
+['webtoon','Naver Webtoon','https://comic.naver.com','k','read','f','','12','','Native comics with everyday dialogue.'],
+['iyagi','TTMIK Iyagi','https://talktomeinkorean.com/iyagi','k','listen','f','','12','','Natural conversations with transcripts.'],
+['lingodeer','LingoDeer','https://www.lingodeer.com','k','grammar','m','Full course needs a subscription','01','ttmik','App course with clear grammar notes.'],
+['tae','Tae Kim’s Guide','https://guidetojapanese.org/learn/','j','grammar','f','','01','','Free, complete grammar foundation.'],
+['imabi','Imabi','https://imabi.org/','j','grammar','f','','12','','Deep grammar guide, read like a textbook.'],
+['tofugu','Tofugu: Learn Hiragana','https://www.tofugu.com/japanese/learn-hiragana/','j','script','f','','0','','A friendly guide to the kana.'],
+['nhkles','NHK Lessons','https://www.nhk.or.jp/lesson/en/','j','grammar','f','','0','','Free audio lessons from NHK.'],
+['erin','Erin’s Challenge','https://www.erin.jpf.go.jp/en/','j','listen','f','','01','','Japan Foundation’s free video course.'],
+['jisho','Jisho.org','https://jisho.org','j','vocab','f','','012','','The default online Japanese dictionary.'],
+['bunpro','Bunpro','https://bunpro.jp','j','grammar','m','Full access is paid','12','tae','Spaced repetition for grammar points.'],
+['wani','WaniKani','https://www.wanikani.com','j','script','m','Free for the first levels only','012','anki','Kanji and vocabulary with mnemonics.'],
+['tadoku','Tadoku Graded Readers','https://tadoku.org/japanese/en/free-books-2/','j','read','f','','012','','Free illustrated readers by level.'],
+['nhkeasy','NHK News Web Easy','https://www3.nhk.or.jp/news/easy/','j','read','f','','12','','Real news rewritten for learners.'],
+['satori','Satori Reader','https://www.satorireader.com','j','read','p','Subscription','12','nhkeasy','Stories with per-word notes and audio.'],
+['teppei','Nihongo con Teppei','https://nihongoconteppei.com','j','listen','f','','01','','Short, natural beginner podcast.'],
+['hello','HelloChinese','https://www.hellochinese.cc','c','script','m','Full course needs a subscription','0','hanzi','Beginner app for pinyin, tones and characters.'],
+['allset','Chinese Grammar Wiki','https://resources.allsetlearning.com/chinese/grammar','c','grammar','f','','012','','Free grammar reference sorted by level.'],
+['pleco','Pleco','https://www.pleco.com','c','vocab','m','Dictionary is free, add-ons are paid','012','mdbg','The standard Chinese dictionary app.'],
+['mdbg','MDBG Dictionary','https://www.mdbg.net/chinese/dictionary','c','vocab','f','','012','','Free web dictionary.'],
+['hanzi','HanziCraft','https://hanzicraft.com','c','script','f','','012','','Break characters into parts.'],
+['yoyo','Yoyo Chinese','https://www.yoyochinese.com','c','grammar','m','Most lessons are paid','01','allset','Clear video lessons.'],
+['duch','Du Chinese','https://www.duchinese.net','c','read','m','Free articles are limited','12','allset','Graded readings with audio.'],
+['cpod','ChinesePod','https://chinesepod.com','c','listen','p','Subscription','012','','Audio lessons for every level.'],
+['skrit','Skritter','https://skritter.com','c','script','p','Subscription','012','hanzi','Practice writing characters.'],
+['jlptq','JLPT official samples','https://www.jlpt.jp/e/samples/','j','quiz','f','','012','','Official sample questions for every level.'],
+['jlptsensei','JLPT Sensei','https://jlptsensei.com','j','quiz','f','','012','','Practice quizzes by level.'],
+['topikq','TOPIK past papers','https://www.topik.go.kr/usr/cmm/subLocation.do?menuSeq=2110401','k','quiz','f','','12','','Free past exams from the official site.'],
+['hskq','HSK practice papers','https://www.chinesetest.cn/godownload.do','c','quiz','f','','12','','Official practice tests. Check which HSK version you need.'],
+['quizlet','Quizlet','https://quizlet.com','kjc','quiz','m','Some study modes are paid','012','','Ready-made vocabulary quizzes. Search by textbook or level.'],
+['clozemaster','Clozemaster','https://www.clozemaster.com','kjc','quiz','m','Some features are paid','12','','Fill-in-the-blank sentence quizzes.'],
+['anki','Anki','https://apps.ankiweb.net','kjc','vocab','f','iPhone app is paid, desktop and Android are free','012','','Spaced-repetition flashcards.'],
+['lc','LangCorrect','https://langcorrect.com','kjc','write','f','','012','','Native speakers correct your writing.'],
+['ht','HelloTalk','https://www.hellotalk.com','kjc','speak','m','Extras are paid','012','','Free chat with native speakers.'],
+['italki','italki','https://www.italki.com','kjc','speak','p','Pay per lesson','012','ht','One-on-one tutors by the hour.'],
+['forvo','Forvo','https://forvo.com','kjc','listen','f','','012','','Native pronunciations for any word.'],
+['lr','Language Reactor','https://www.languagereactor.com','kjc','listen','m','Some features are paid','12','','Dual subtitles for YouTube and Netflix.']];
+const RB=Object.fromEntries(R.map(r=>[r[0],r]));
+const TASKS=[['learn','Learn something new'],['review','Review words'],['immerse','Read or listen'],['output','Write or speak']];
+const START={1:1,2:4,3:7},RANK=['Novice','Apprentice','Adventurer','Scholar','Sage','Grandmaster'];
+const JP=[['Introduce yourself in two sentences.','What did you eat today?','Name three things in your room.'],['What did you do yesterday?','Describe a friend.','What will you do this weekend?'],['Give your opinion on something you watched.','Why are you learning this language?','Describe a problem and how you solved it.']];
+
+/* ===== DATA LAYER: shaped like the future Supabase tables =====
+ p.langs[lang]    -> learner_languages(user_id,lang,start_month,updated_at)
+ log[lang|day]    -> daily_log(user_id,lang,day,tasks,updated_at)
+ mo[lang|month]   -> month_progress(user_id,lang,month,done,updated_at)
+ res[id]          -> resource_status(user_id,resource_id,status,updated_at)
+ jr[lang|day]     -> journal_entries(user_id,lang,day,body,updated_at)
+ p                -> profiles(user_id,daily_minutes,main_lang,pause_from,pause_to,theme,updated_at)
+ vw[id]           -> vocab_words(user_id,id,lang,word,meaning,box,due,deleted,updated_at)
+ log tasks hold minutes credited per task; their sum is time studied.
+ Every record carries u (updated_at); on conflict the newest u wins. */
+const KEY='langhub3';let S,mem=null,saved=true;
+const now=()=>Date.now();
+const blank=()=>({v:1,p:{langs:{},mins:20,main:'',pause:null,why:'',ach:[],lv:1,theme:'auto'},act:null,log:{},mo:{},res:{},jr:{},vw:{},cd:{},rf:{}});
+function ok(o){return o&&o.v===1&&o.p&&typeof o.p.langs==='object'&&['log','mo','res'].every(k=>o[k]&&typeof o[k]==='object')&&Object.keys(o.p.langs).every(k=>LANGS[k])&&(!o.p.pause||typeof o.p.pause.from==='string')}
+const Store={
+ load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(ok(o)){saved=true;o.jr=o.jr||{};o.vw=o.vw||{};o.cd=o.cd||{};o.rf=o.rf||{};return o}}catch(e){if(mem&&ok(mem))return mem;saved=false}return blank()},
+ save(){mem=JSON.parse(JSON.stringify(S));try{localStorage.setItem(KEY,JSON.stringify(S));saved=true}catch(e){saved=false}}};
+/* Supabase hook: set url+key later, then implement push/pull here. The app never waits on it. */
+const Sync={q:new Set(),h:0,mark(t,k){this.q.add((t==='profile'?'profiles':t)+':'+k);clearTimeout(this.h);this.h=setTimeout(push,1500)},label(){return !saved?'Preview mode: progress won’t be kept after closing':uid?(syncMsg||'Signed in. Syncing…'):'Saved on this device'}};
+const touch=(t,k)=>{if(t==='profile')S.p.u=now();Sync.mark(t,k);Store.save()};
+
+/* ===== HELPERS ===== */
+const D=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const $=s=>document.querySelector(s);let view='today',tmp={langs:[],lvl:1,mins:20},filt={cost:'all',skill:'all',mine:false,q:''};
+const myLangs=()=>Object.keys(S.p.langs);
+const mainL=()=>S.p.langs[S.p.main]?S.p.main:myLangs()[0];
+const light=l=>myLangs().length>1&&l!==mainL();
+const credit=l=>light(l)?5:Math.round(S.p.mins/4);
+const taskList=l=>light(l)?TASKS.filter(x=>x[0]==='review'||x[0]==='immerse'):TASKS;
+const paused=()=>!!(S.p.pause&&!S.p.pause.to);
+const inPause=d=>{const p=S.p.pause;return !!p&&d>=p.from&&(!p.to||d<=p.to)};
+const minsDone=l=>Object.keys(S.log).filter(k=>k.startsWith(l+'|')).reduce((n,k)=>n+Object.values(S.log[k].t).reduce((a,b)=>a+(+b||0),0),0);
+const reviewWeek=()=>Math.floor(Date.now()/6048e5)%4===3;
+const newWords=()=>S.p.mins<=20?5:S.p.mins<=40?8:12;
+const curMonth=l=>{for(let m=S.p.langs[l].start;m<=12;m++)if(!(S.mo[l+'|'+m]||{}).d)return m;return 12};
+const qOf=m=>m<=3?0:m<=6?1:2;
+const dayTasks=(l,d)=>((S.log[l+'|'+(d||D())]||{}).t)||{};
+function streak(l){let n=0,miss=0,d=new Date();for(let i=0;i<400;i++){const a=Object.values(dayTasks(l,D(d))).some(Boolean);if(a){n++;miss=0}else if(!inPause(D(d))&&i>0&&++miss>1)break;d.setDate(d.getDate()-1)}return n}
+function pick(l,skill,m,seed){const k=l[0]==='c'?'c':l[0],q=qOf(m);let c=R.filter(r=>r[3].includes(k)&&r[4]===skill&&r[7].includes(q));if(!c.length)c=R.filter(r=>r[3].includes(k)&&r[4]===skill);c.sort((a,b)=>'fmp'.indexOf(a[5])-'fmp'.indexOf(b[5]));const fr=c.filter(r=>r[5]==='f');const pool=fr.length?fr:c;return pool.length?pool[seed%pool.length]:null}
+function suggest(l,m,id){const dn=Math.floor(Date.now()/864e5),sc=m<=(l==='korean'?1:2);
+ const sk={learn:reviewWeek()?'vocab':sc?'script':'grammar',review:'vocab',immerse:dn%2?'listen':'read',output:dn%2?'speak':'write'}[id];
+ return pick(l,sk,m,dn)||pick(l,sk==='script'?'grammar':sk,m,dn)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(msg,undo){const t=$('#toast');t.innerHTML=`<span>${msg}</span>`+(undo?'<button id="un">Undo</button>':'');t.style.display='flex';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',5000);if(undo)$('#un').onclick=()=>{undo();t.style.display='none'}}
+function ask(title,body,okLabel,fn){$('#dbox').innerHTML=`<h2 style="margin-top:0">${title}</h2><p>${body}</p><div class="row" style="margin-top:16px"><button class="btn o" id="dn">Cancel</button><button class="btn" id="dy">${okLabel}</button></div>`;$('#dlg').style.display='flex';$('#dn').focus();$('#dn').onclick=()=>$('#dlg').style.display='none';$('#dy').onclick=()=>{$('#dlg').style.display='none';fn()}}
+
+/* ===== SCREENS ===== */
+function langBar(){const ls=myLangs();if(ls.length<2)return'';return`<div class="chips" role="group" aria-label="Language">${ls.map(l=>`<button class="chip ${S.act===l?'on':''}" aria-pressed="${S.act===l}" data-a="lang" data-v="${l}">${LANGS[l].g} ${LANGS[l].n}</button>`).join('')}</div>`}
+function welcome(){const T=tmp;return`<h1>Welcome</h1><p>Three quick questions. You can change any of them later.</p>
+<h2>Which language(s) do you want to learn?</h2><p class="sm">Your first pick is your main language. Extra languages stay light, about 10 minutes a day.</p><div class="chips">${Object.keys(LANGS).map(l=>`<button class="chip ${T.langs.includes(l)?'on':''}" aria-pressed="${T.langs.includes(l)}" data-a="obl" data-v="${l}">${LANGS[l].g} ${LANGS[l].n}${T.langs[0]===l?' (main)':''}</button>`).join('')}</div>
+<h2>Where are you now?</h2><div class="chips">${[[1,'Complete beginner'],[2,'I know the basics'],[3,'I can hold simple conversations']].map(([v,t])=>`<button class="chip ${T.lvl===v?'on':''}" aria-pressed="${T.lvl===v}" data-a="obv" data-v="${v}">${t}</button>`).join('')}</div>
+<h2>How much time a day on your main language?</h2><div class="chips">${[[20,'Relaxed'],[40,'Steady'],[90,'Intensive']].map(([v,nm])=>`<button class="chip ${T.mins===v?'on':''}" aria-pressed="${T.mins===v}" data-a="obm" data-v="${v}">${nm}, ${v} min</button>`).join('')}</div>
+<button class="btn" data-a="obgo" ${T.langs.length?'':'disabled style="opacity:.45"'}>${T.langs.length?'Start learning':'Pick at least one language'}</button>`}
+function today(){const l=S.act,L=LANGS[l],m=curMonth(l),t=dayTasks(l),TL=taskList(l),n=TL.filter(x=>t[x[0]]).length,all=n===TL.length,st=streak(l),lt=light(l),pz=paused();
+ return`${langBar()}${pz?'<button class="btn o s" data-a="pause" style="margin-bottom:10px">Resume studying</button>':''}${rpg(l)}<div class="hero"><span class="gl" aria-hidden="true">${L.g}</span><h1>${all?'All done for today':`Unit ${m}: ${L.m[m-1]}`}</h1><p>${all?'Nice work. See you tomorrow.':`${pz?'On a break. Your streak is safe.':reviewWeek()?'Review week: no new material. Revisit what felt hard.':lt?'Light mode: about 10 minutes today.':'Aim for about '+S.p.mins+' minutes. Do what you can; even one task counts.'}`}</p><p class="sm" style="margin-top:6px">${st?`${st}-day streak. One missed day won’t break it.`:'Your streak starts with your first task.'}</p></div>
+<h2>Daily quest <span class="sm sub">(finish all for +10 XP)</span></h2>${TL.map(([id,lab0])=>{const lab=id==='learn'&&reviewWeek()?'Revisit an old lesson':lab0,r=suggest(l,m,id),d=!!t[id];return`<div class="card row t ${d?'done':''}"><div class="g"><div class="nm"><b>${lab}</b></div>${r?`<div class="sm"><a href="${r[2]}" target="_blank" rel="noopener noreferrer">${esc(r[1])}</a> <span class="sub">(opens a new tab)</span></div>`:''}${id==='immerse'&&d?crRow(l):''}${id==='review'?`<div class="sm sub">${dueWords(l).length?dueWords(l).length+' saved words are due. ':''}New words today: about ${newWords()}. Do reviews first. Later that grows to about ${newWords()*8} reviews a day.</div>`:''}</div><button class="ck ${d?'on':''}" data-a="task" data-v="${id}" aria-pressed="${d}" aria-label="${lab}: ${d?'done':'not done'}">${d?'✓':''}</button></div>`}).join('')}
+${(()=>{const q=pick(l,'quiz',m,Math.floor(Date.now()/864e5));return q?`<div class="card"><b>Check yourself (optional)</b><div class="sm">Try a short quiz: <a href="${q[2]}" target="_blank" rel="noopener noreferrer">${esc(q[1])}</a> <span class="pill ${q[5]}">${COST[q[5]]}</span></div></div>`:''})()}<div class="card"><div class="row sp"><b>This week</b><span class="sm sub">${n} of ${TL.length} today</span></div><div class="row" style="margin-top:8px;gap:6px">${[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const a=Object.values(dayTasks(l,D(d))).some(Boolean);return`<div style="flex:1;text-align:center" class="sm"><div style="height:30px;border-radius:8px;background:${a?'var(--c)':'var(--bd)'}" title="${a?'Studied':'No study'}"></div>${'SMTWTFS'[d.getDay()]}</div>`}).join('')}</div></div>
+<p class="sm" style="margin-top:14px">Stuck? <button class="chip" data-a="stuck" style="min-height:40px;padding:6px 12px">I’m stuck</button></p>`}
+function planHead(l,L,dn){const mn=light(l)?10:S.p.mins,uh=L.h/12,hd=minsDone(l)/60,yrs=L.h/(mn*365/60),yt=yrs<2?Math.round(yrs*12)+' months':(Math.round(yrs*10)/10)+' years';
+ return`<p>This roadmap is about ${L.h} hours and reaches ${L.tgt}. Estimates vary about twofold, and many learners need more.</p><div class="card"><b>At ${mn} minutes a day</b><div class="sm">Each unit takes about ${Math.ceil(uh/(mn*7/60))} weeks and the whole roadmap about ${yt}. In one year you can expect to finish about ${Math.round(mn*365/60/uh*10)/10} units. That is a normal pace.</div></div><div class="sm sub">About ${Math.round(hd)} of ${L.h} hours logged. ${dn} of 12 units done.</div><div class="bar"><i style="width:${Math.min(100,hd/L.h*100)}%"></i></div><p class="sm">Units are checkpoints, not deadlines. Repeat one if it felt hard, or skip ahead.</p>`}
+function plan(){const l=S.act,L=LANGS[l],cur=curMonth(l),dn=L.m.filter((_,i)=>(S.mo[l+'|'+(i+1)]||{}).d).length;
+ return`${langBar()}<h1>${L.n} plan</h1>${planHead(l,L,dn)}
+${L.m.map((t,i)=>{const m=i+1,d=!!(S.mo[l+'|'+m]||{}).d,o=tmp.open===m||(tmp.open==null&&m===cur);
+ return`<div class="card" ${m===cur&&!d?'style="border-color:var(--c);border-width:2px"':''}><div class="row"><button class="g" style="text-align:left;background:none;border:0;padding:6px 0;min-height:44px" data-a="open" data-v="${m}" aria-expanded="${o}"><b>Unit ${m}: ${t}</b><div class="sm sub">${L.q[qOf(m)]}${m===cur&&!d?'. You are here':''}</div></button><button class="ck ${d?'on':''}" data-a="month" data-v="${m}" aria-pressed="${d}" aria-label="Unit ${m} ${d?'done':'not done'}">${d?'✓':''}</button></div>
+ ${o?`<div style="margin-top:8px">${['script','grammar','vocab','listen','read','write','speak','quiz'].map(s=>pick(l,s,m,m)?{s,r:pick(l,s,m,m)}:null).filter(Boolean).map(({s,r})=>`<div class="sm" style="padding:4px 0"><span class="sub">${SK[s]}:</span> <a href="${r[2]}" target="_blank" rel="noopener noreferrer">${esc(r[1])}</a> <span class="pill ${r[5]}">${COST[r[5]]}</span></div>`).join('')}${cdBox(l,m,t)}<div class="sm sub" style="margin-top:6px">Go small: two or three new grammar patterns a week is enough.</div><button class="btn o s" style="margin-top:8px" data-a="tolib">See all tools</button></div>`:''}</div>`}).join('')}`}
+function lib(){const l=S.act,k=l[0]==='c'?'c':l[0];let rs=R.filter(r=>r[3].includes(k));
+ if(filt.cost!=='all')rs=rs.filter(r=>r[5]===filt.cost);if(filt.skill!=='all')rs=rs.filter(r=>r[4]===filt.skill);if(filt.mine)rs=rs.filter(r=>(S.res[r[0]]||{}).s);
+ const q=filt.q.trim().toLowerCase();if(q)rs=rs.filter(r=>(r[1]+r[9]).toLowerCase().includes(q));
+ rs.sort((a,b)=>'fmp'.indexOf(a[5])-'fmp'.indexOf(b[5]));
+ const ch=(g,v,t)=>`<button class="chip ${filt[g]===v?'on':''}" aria-pressed="${filt[g]===v}" data-a="f" data-g="${g}" data-v="${v}">${t}</button>`;
+ return`${langBar()}<h1>${LANGS[l].n} tools</h1><p>Free options come first. Paid tools show what you’d pay for and a free alternative.</p>
+<input type="search" id="q" placeholder="Search tools" aria-label="Search tools" value="${esc(filt.q)}" style="margin-top:10px">
+<div class="chips">${ch('cost','all','All')}${ch('cost','f','Free')}${ch('cost','m','Free to start')}${ch('cost','p','Paid')}<button class="chip ${filt.mine?'on':''}" aria-pressed="${filt.mine}" data-a="mine">My stack</button></div>
+<div class="chips">${ch('skill','all','Any skill')}${Object.keys(SK).map(s=>ch('skill',s,SK[s])).join('')}</div>
+${rs.length?rs.map(r=>{const s=(S.res[r[0]]||{}).s,alt=r[8]&&RB[r[8]];return`<div class="card"><div class="row wrap"><b class="g"><a href="${r[2]}" target="_blank" rel="noopener noreferrer">${esc(r[1])}</a></b><span class="pill ${r[5]}">${COST[r[5]]}</span></div><div class="sm" style="margin:4px 0">${r[9]}</div>${r[6]?`<div class="sm sub">What costs money: ${r[6]}.</div>`:''}${alt&&r[5]!=='f'?`<div class="sm sub">Free alternative: ${esc(alt[1])}.</div>`:''}<button class="chip" style="margin-top:8px;min-height:40px;padding:6px 12px" data-a="res" data-v="${r[0]}">${s==='using'?'In my stack. Tap when done':s==='done'?'Done. Tap to remove':'Add to my stack'}</button></div>`}).join(''):`<div class="card"><b>No tools match.</b><p class="sm">Clear the search or choose “All”.</p><button class="btn o s" data-a="clear">Clear filters</button></div>`}`}
+const IV=[0,1,3,7,14,30],addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return D(d)};
+const liveW=l=>Object.entries(S.vw).filter(([i,w])=>!w.x&&(!l||w.l===l));
+const dueWords=l=>liveW(l).filter(([i,w])=>w.due<=D()).sort((a,b)=>a[1].due<b[1].due?-1:1);
+const knownN=l=>liveW(l).filter(([i,w])=>w.box>=3).length;
+function words(){const l=S.act,L=LANGS[l],all=liveW(l),due=dueWords(l),kn=knownN(l),tg=L.vt[qOf(curMonth(l))],c=due[0],pv=tmp.pv||['',''];
+ return`${langBar()}<h1>Words</h1><p>Your own word bank. Add words you meet while reading or listening, then review the ones that are due.</p>
+<div class="card"><div class="row sp"><b>${all.length} saved, ${kn} known</b><span class="sm sub">Rough goal for this stage: ${tg}</span></div><div class="bar"><i style="width:${Math.min(100,kn/tg*100)}%"></i></div><div class="sm sub">Comfortable reading needs about 95 to 98% of the words known. Meeting a word several times beats meeting many words once.</div></div>
+<div class="card"><b>Add a word</b><input type="text" id="vw" placeholder="Word in ${L.n}" aria-label="Word" value="${esc(pv[0])}" style="margin-top:8px"><input type="text" id="vm" placeholder="Meaning" aria-label="Meaning" value="${esc(pv[1])}" style="margin-top:8px"><button class="btn" style="margin-top:8px" data-a="addw">Add word</button></div>
+${c?`<div class="card" style="text-align:center"><div class="sm sub">${due.length} due today${due.length>20?'. Do 20 now; the rest can wait.':''}</div><div style="font-size:2rem;margin:10px 0">${esc(c[1].w)}</div>${tmp.show?`<div style="margin-bottom:10px">${esc(c[1].m)}</div><div class="row"><button class="btn o" data-a="miss" data-v="${c[0]}">Not yet</button><button class="btn" data-a="know" data-v="${c[0]}">I knew it</button></div>`:'<button class="btn" data-a="flip">Show meaning</button>'}</div>`:all.length?'<div class="card"><b>Nothing due. Nice.</b><div class="sm">Come back tomorrow, or add new words.</div></div>':''}
+<div class="card sm">Prefer Anki? <button class="chip" style="min-height:40px;padding:6px 12px" data-a="csv">Download my ${L.n} words</button> It is a tab-separated text file Anki can import.</div>
+${all.length?'<h2>Saved words</h2>'+all.sort((a,b)=>b[1].u-a[1].u).slice(0,30).map(([i,w])=>`<div class="card row"><div class="g"><b>${esc(w.w)}</b> <span class="sub">${esc(w.m)}</span></div><span class="pill">${w.box>=3?'Known':'Learning'}</span><button class="chip" style="min-height:40px;padding:4px 10px" data-a="delw" data-v="${i}" aria-label="Delete ${esc(w.w)}">Delete</button></div>`).join(''):''}`}
+/* ===== SUPABASE: paste your Project URL and publishable key below. Leave both empty to stay local-only. ===== */
+const SB={url:'',key:''};
+let sb=null,uid=null,syncMsg='';
+const iso=u=>new Date(u||0).toISOString(),ms=x=>Date.parse(x)||0;
+const TB={
+ learner_languages:{on:'user_id,lang',all:()=>Object.keys(S.p.langs),u:k=>S.p.langs[k].u,row:k=>({lang:k,start_month:S.p.langs[k].start}),k:r=>r.lang,put:(r,u)=>{S.p.langs[r.lang]={start:r.start_month,u}}},
+ daily_log:{on:'user_id,lang,day',all:()=>Object.keys(S.log),u:k=>S.log[k].u,row:k=>{const[l,d]=k.split('|'),e=S.log[k];return{lang:l,day:d,tasks:e.t,quest_done:!!e.c,comprehension:e.cr||null}},k:r=>r.lang+'|'+r.day,put:(r,u)=>{S.log[r.lang+'|'+r.day]={t:r.tasks||{},c:r.quest_done?1:0,cr:r.comprehension||undefined,u}}},
+ month_progress:{on:'user_id,lang,month',all:()=>Object.keys(S.mo),u:k=>S.mo[k].u,row:k=>{const[l,m]=k.split('|');return{lang:l,month:+m,done:!!S.mo[k].d}},k:r=>r.lang+'|'+r.month,put:(r,u)=>{S.mo[r.lang+'|'+r.month]={d:r.done?1:0,u}}},
+ resource_status:{on:'user_id,resource_id',all:()=>Object.keys(S.res).filter(k=>S.res[k].s),u:k=>S.res[k].u,row:k=>({resource_id:k,status:S.res[k].s}),k:r=>r.resource_id,put:(r,u)=>{S.res[r.resource_id]={s:r.status,u}}},
+ journal_entries:{on:'user_id,lang,day',all:()=>Object.keys(S.jr),u:k=>S.jr[k].u,row:k=>{const[l,d]=k.split('|');return{lang:l,day:d,body:S.jr[k].t}},k:r=>r.lang+'|'+r.day,put:(r,u)=>{S.jr[r.lang+'|'+r.day]={t:r.body,u}}},
+ vocab_words:{on:'user_id,id',all:()=>Object.keys(S.vw),u:k=>S.vw[k].u,row:k=>{const w=S.vw[k];return{id:k,lang:w.l,word:w.w,meaning:w.m,box:w.box,due:w.due,deleted:!!w.x}},k:r=>r.id,put:(r,u)=>{S.vw[r.id]={l:r.lang,w:r.word,m:r.meaning,box:r.box,due:r.due,x:r.deleted?1:0,u}}},
+ can_dos:{on:'user_id,lang,unit,idx',all:()=>Object.keys(S.cd),u:k=>+S.cd[k]||0,row:k=>{const[l,u,i]=k.split('|');return{lang:l,unit:+u,idx:+i,done:!!S.cd[k]}},k:r=>r.lang+'|'+r.unit+'|'+r.idx,put:(r,u)=>{S.cd[r.lang+'|'+r.unit+'|'+r.idx]=r.done?u:0}},
+ reflections:{on:'user_id,week',all:()=>Object.keys(S.rf),u:k=>S.rf[k].u,row:k=>({week:+k,body:S.rf[k].t}),k:r=>String(r.week),put:(r,u)=>{S.rf[r.week]={t:r.body,u}}},
+ profiles:{on:'user_id',all:()=>['me'],u:()=>S.p.u||0,row:()=>({daily_minutes:S.p.mins,main_lang:S.p.main||null,pause_from:S.p.pause?S.p.pause.from:null,pause_to:S.p.pause?S.p.pause.to:null,theme:S.p.theme,why:S.p.why||null}),k:()=>'me',put:(r,u)=>{S.p.mins=r.daily_minutes;S.p.main=r.main_lang||'';S.p.pause=r.pause_from?{from:r.pause_from,to:r.pause_to}:null;S.p.theme=r.theme||'auto';S.p.why=r.why||'';S.p.u=u}}};
+const PAUSED='Sync is resting. Your progress is safe on this device.';
+async function pull(){for(const t in TB){const T=TB[t],{data,error}=await sb.from(t).select('*');if(error)throw error;const seen=new Set();
+ (data||[]).forEach(r=>{if(r.lang&&!LANGS[r.lang])return;const k=T.k(r),has=T.all().includes(k),ru=ms(r.updated_at),lu=has?T.u(k):-1;seen.add(k);if(ru>lu)T.put(r,ru);else if(lu>ru)Sync.q.add(t+':'+k)});
+ T.all().forEach(k=>{if(!seen.has(k))Sync.q.add(t+':'+k)})}}
+async function push(){if(!sb||!uid||!Sync.q.size)return;const q=[...Sync.q];Sync.q.clear();
+ for(const e of q){const i=e.indexOf(':'),t=e.slice(0,i),k=e.slice(i+1),T=TB[t];if(!T)continue;
+  try{const r=t==='resource_status'&&!(S.res[k]||{}).s?await sb.from(t).delete().match({user_id:uid,resource_id:k}):await sb.from(t).upsert({...T.row(k),user_id:uid,updated_at:iso(T.u(k)||now())},{onConflict:T.on});if(r.error)throw r.error}
+  catch(x){Sync.q.add(e);syncMsg=PAUSED;render();return}}
+ syncMsg='Synced at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});render()}
+async function fullSync(){try{syncMsg='Syncing…';render();await pull();checkWins(true);Store.save();await push()}catch(x){syncMsg=PAUSED}render()}
+function initSB(){if(!SB.url||!SB.key||!window.supabase)return;sb=window.supabase.createClient(SB.url,SB.key);
+ sb.auth.onAuthStateChange((ev,ses)=>{uid=ses?ses.user.id:null;uid&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')?setTimeout(fullSync,0):render()})}
+const PQ=[];
+function pop(t,b){PQ.push([t,b]);if($('#dlg').style.display!=='flex')nextPop()}
+function nextPop(){const p=PQ.shift();if(!p)return;$('#dbox').innerHTML=`<div style="text-align:center"><div class="sparkle" aria-hidden="true">★</div><h2 style="margin:8px 0 4px">${esc(p[0])}</h2><p>${esc(p[1])}</p></div><button class="btn" id="dy" style="margin-top:14px">Continue</button>`;$('#dlg').style.display='flex';$('#dy').focus();$('#dy').onclick=()=>{$('#dlg').style.display='none';nextPop()}}
+const cdN=(l,u)=>[0,1,2].filter(i=>S.cd[l+'|'+u+'|'+i]).length;
+function calc(){const ls=myLangs(),days=new Set(),dm={};let dc=0;
+ Object.keys(S.log).forEach(k=>{const[l,d]=k.split('|');if(!S.p.langs[l])return;const e=S.log[k],m=Object.values(e.t).reduce((a,b)=>a+(+b||0),0);if(e.c)dc++;if(m){days.add(d);dm[d]=(dm[d]||0)+m}});
+ const mins=ls.reduce((n,l)=>n+minsDone(l),0),h=Math.round(mins/6)/10,kn=knownN(),jn=Object.values(S.jr).filter(x=>x.t.trim()).length,un=Object.keys(S.mo).filter(k=>S.mo[k].d&&S.p.langs[k.split('|')[0]]).length,cd=Object.keys(S.cd).filter(k=>S.cd[k]&&S.p.langs[k.split('|')[0]]).length,rf=Object.values(S.rf).filter(x=>x.t.trim()).length,best=Math.max(0,...ls.map(streak)),
+ xp=mins+kn*5+jn*10+un*30+cd*8+rf*15+dc*10,lv=Math.floor(Math.sqrt(xp/40))+1,
+ B=[['First study day',days.size>=1],['First daily quest',dc>=1],['7-day streak',best>=7],['10 hours',mins>=600],['50 hours',mins>=3000],['First journal entry',jn>=1],['First reflection',rf>=1],['First can-do',cd>=1],['25 words known',kn>=25],['100 words known',kn>=100],['Boss defeated',un>=1],['3 units done',un>=3],['Two languages',ls.filter(l=>minsDone(l)>0).length>=2]];
+ return{ls,days,dm,mins,h,kn,jn,un,cd,rf,best,xp,lv,nx:40*lv*lv,pv:40*(lv-1)*(lv-1),T:RANK[Math.min(lv-1,5)],B}}
+function checkWins(q){const c=calc();
+ if(S.p.ach===undefined||q){S.p.ach=c.B.filter(b=>b[1]).map(b=>b[0]);S.p.lv=c.lv;return}
+ c.B.forEach(([n,e])=>{if(e&&!S.p.ach.includes(n)){S.p.ach.push(n);pop('Achievement unlocked','★ '+n)}});
+ if(c.lv>(S.p.lv||1)){S.p.lv=c.lv;pop('Level up!','You are now level '+c.lv+', '+c.T+'. Keep going.')}
+ Store.save()}
+function rpg(l){const c=calc(),wk=Math.floor(Date.now()/6048e5),pr=(S.rf[wk-1]||{}).t;
+ return`<div class="card"><div class="row sp"><b>Level ${c.lv} ${c.T} ${LANGS[l].cls}</b><span class="sm sub">${c.xp} XP</span></div><div class="bar"><i style="width:${(c.xp-c.pv)/(c.nx-c.pv)*100}%"></i></div><div class="sm sub">${c.nx-c.xp} XP to level ${c.lv+1}.${S.p.why?' Your why: '+esc(S.p.why):''}</div>${S.p.why?'':'<input type="text" id="why" placeholder="Why are you learning? A trip, family, work, curiosity" aria-label="Why are you learning" style="margin-top:8px"><button class="btn o s" style="margin-top:8px" data-a="why">Save my why</button>'}</div>${reviewWeek()&&pr&&pr.trim()?'<div class="card"><b>Last week you said this felt hard</b><div class="sm">“'+esc(pr)+'”</div><div class="sm sub">Revisit it this week.</div></div>':''}`}
+function crRow(l){const e=S.log[l+'|'+D()]||{};return'<div class="sm" style="margin-top:6px">How much did you understand?</div><div class="chips" style="margin:4px 0">'+[[50,'About half'],[80,'Most of it'],[95,'Nearly all']].map(([v,t])=>'<button class="chip'+(e.cr===v?' on':'')+'" style="min-height:40px;padding:4px 12px" data-a="cr" data-v="'+v+'">'+t+'</button>').join('')+'</div>'+(e.cr?'<div class="sm sub">'+(e.cr<70?'Try something a little easier next time.':e.cr<95?'Good stretch zone. Keep this level.':'Try something a little harder next time.')+'</div>':'')}
+function cdBox(l,u,t){const n=cdN(l,u);return`<div style="margin-top:10px"><b class="sm">Boss battle: ${n===3?'ready to defeat':n+' of 3 skills ticked'}</b>${['use “'+t+'” in three sentences of my own.','understand a short text or audio that uses it.','explain one idea from this unit to someone else.'].map((x,i)=>`<label class="row sm" style="padding:6px 0;min-height:44px"><input type="checkbox" ${S.cd[l+'|'+u+'|'+i]?'checked':''} data-a="cd" data-v="${u}|${i}" style="width:22px;height:22px;flex:none"><span>I can ${x}</span></label>`).join('')}</div>`}
+function dash(){const{ls,days,dm,mins,h,kn,jn,un,cd,best,xp,lv,nx,pv,T,B}=calc(),
+ cells=[...Array(84)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-83+i);const m=dm[D(d)]||0;return`<i title="${D(d)}: ${m} min" style="background:color-mix(in srgb,var(--c) ${m?Math.min(100,25+m):0}%,var(--bd))"></i>`}).join('');
+ return`<h1>Your dashboard</h1><div class="hero"><span class="gl" aria-hidden="true">${ls.map(l=>LANGS[l].g).join('')}</span><h2 style="margin:0">Level ${lv}: ${T}</h2><p>${xp} points. ${nx-xp} more to level ${lv+1}.</p><div class="bar"><i style="width:${(xp-pv)/(nx-pv)*100}%"></i></div></div>
+<div class="chips">${[[h+' h','studied'],[days.size,'study days'],[best,'day streak'],[kn,'words known'],[un,'units done'],[jn,'journal entries'],[cd,'can-dos']].map(([v,t])=>`<div class="card" style="flex:1 1 90px;text-align:center;margin:0"><b style="font-size:1.4rem">${v}</b><div class="sm sub">${t}</div></div>`).join('')}</div>
+<p class="sm">${h>=2?'That is about '+Math.floor(h/2)+' movie'+(Math.floor(h/2)===1?'':'s')+' of practice, back to back.':'Every minute counts. The first hours are the hardest.'}</p>
+<h2>Last 12 weeks</h2><div class="hm" role="img" aria-label="Study activity, last 12 weeks">${cells}</div>
+<h2>Badges</h2><div class="chips">${B.map(([n,e])=>`<span class="pill" style="${e?'background:var(--c);color:#fff;border-color:var(--c)':'opacity:.55'}">${e?'★ ':''}${n}</span>`).join('')}</div>
+${ls.map(l=>`<div class="sm" style="margin-top:10px"><b>${LANGS[l].g} ${LANGS[l].n}</b>: ${Math.round(minsDone(l)/60)} of ${LANGS[l].h} hours</div><div class="bar"><i style="width:${Math.min(100,minsDone(l)/60/LANGS[l].h*100)}%"></i></div>`).join('')}`}
+function jr(){const l=S.act,L=LANGS[l],k=l+'|'+D(),e=S.jr[k]||{t:''},P=JP[qOf(curMonth(l))][Math.floor(Date.now()/864e5)%3],lc=RB.lc,
+ past=Object.keys(S.jr).filter(x=>x.startsWith(l+'|')&&x!==k&&S.jr[x].t.trim()).sort().reverse().slice(0,8);
+ return`${langBar()}<h1>Journal</h1><p>Two or three sentences is plenty. Mistakes are fine.</p><div class="card"><b>Today’s prompt</b><div class="sm">${P}</div><textarea id="jt" rows="5" aria-label="Journal entry" placeholder="Write in ${L.n}, or in English if you are stuck" style="margin-top:8px">${esc(e.t)}</textarea><div class="sm sub" id="js" style="margin-top:6px">${Sync.label()}</div></div>
+<div class="card"><b>Weekly reflection</b><div class="sm">What felt hard this week? What worked? One or two sentences. Hard things come back in your review week.</div><textarea id="rt" rows="3" aria-label="Weekly reflection" style="margin-top:8px">${esc(((S.rf[Math.floor(Date.now()/6048e5)]||{}).t)||'')}</textarea></div>
+<div class="card sm">Want corrections from native speakers? Paste your entry into <a href="${lc[2]}" target="_blank" rel="noopener noreferrer">${lc[1]}</a> (free).</div>
+${past.length?'<h2>Earlier entries</h2>'+past.map(x=>`<div class="card"><div class="sm sub">${x.split('|')[1]}</div><div style="white-space:pre-wrap">${esc(S.jr[x].t)}</div></div>`).join(''):''}`}
+function me(){return`${dash()}<h2>Settings</h2><div class="card"><b>Your languages</b><div class="chips">${Object.keys(LANGS).map(l=>{const on=!!S.p.langs[l];return`<button class="chip ${on?'on':''}" aria-pressed="${on}" data-a="tog" data-v="${l}">${LANGS[l].g} ${LANGS[l].n}</button>`}).join('')}</div><p class="sm">Turning a language off hides it. Your progress is kept.</p></div>
+${myLangs().map(l=>{const days=Object.keys(S.log).filter(k=>k.startsWith(l+'|')&&Object.values(S.log[k].t).some(Boolean)).length,mo=Object.keys(S.mo).filter(k=>k.startsWith(l+'|')&&S.mo[k].d).length;return`<div class="card"><b>${LANGS[l].g} ${LANGS[l].n}</b><div class="sm sub">${days} days studied, about ${Math.round(minsDone(l)/60)} hours. ${mo} of 12 units done. Streak: ${streak(l)}.${l===mainL()?' Main language.':myLangs().length>1?' Light mode.':''}</div>${myLangs().length>1&&l!==mainL()?'<button class="chip" style="min-height:40px;margin-top:8px" data-a="main" data-v="'+l+'">Make this my main language</button>':''}</div>`}).join('')}
+<div class="card"><b>Daily time on your main language</b><div class="chips">${[[20,'Relaxed'],[40,'Steady'],[90,'Intensive']].map(([v,n])=>`<button class="chip ${S.p.mins===v?'on':''}" aria-pressed="${S.p.mins===v}" data-a="pace" data-v="${v}">${n}, ${v} min</button>`).join('')}</div><p class="sm">This updates your timeline on the Plan tab.</p></div>
+<div class="card"><b>Need a break?</b><p class="sm">Pause when you are sick or travelling. Your streak is safe while paused.</p><button class="btn o s" data-a="pause">${paused()?'Resume studying':'Pause for now'}</button></div>
+<div class="card"><b>Look</b><div class="chips">${['auto','light','dark'].map(t=>`<button class="chip ${S.p.theme===t?'on':''}" aria-pressed="${S.p.theme===t}" data-a="theme" data-v="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div></div>
+<div class="card"><b>Calendar reminder</b><p class="sm">Choose a time for your daily session. You get a calendar file that repeats every day.</p><div class="row"><input type="time" id="icst" value="19:00" aria-label="Reminder time" style="max-width:140px;padding:10px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--fg)"><button class="btn s" data-a="ics">Download reminder</button></div></div>
+<div class="card"><b>Back up your progress</b><p class="sm">Download a file, or load one from another device.</p><div class="row wrap"><button class="btn s" data-a="exp">Download backup</button><label class="btn o s" style="display:inline-flex;align-items:center;cursor:pointer">Load backup<input type="file" accept=".json" id="imp" hidden></label></div></div>
+<div class="card"><b>Cloud sync</b>${!sb?'<p class="sm">Not set up. Progress lives on this device. Use backups to move it.</p>':uid?`<p class="sm">Signed in. ${syncMsg}</p><div class="row wrap"><button class="btn s" data-a="syncnow">Sync now</button><button class="btn o s" data-a="signout">Sign out</button></div>`:`<p class="sm">Sign in to keep your progress safe and use it on any device. We email you a link. No password.</p><input type="email" id="em" placeholder="you@example.com" aria-label="Email" style="margin-top:8px"><button class="btn" style="margin-top:8px" data-a="signin">Email me a sign-in link</button>`}</div>
+<button class="btn o" data-a="reset" style="margin-top:14px">Start over</button>`}
+
+/* ===== RENDER & EVENTS ===== */
+const TABS=[['today','Today'],['plan','Plan'],['words','Words'],['lib','Tools'],['jr','Journal'],['me','Me']];
+function render(){const root=document.documentElement;S.p.theme==='auto'?root.removeAttribute('data-t'):root.setAttribute('data-t',S.p.theme);
+ if(!myLangs().length){$('#nav').innerHTML='';$('#app').innerHTML=welcome();return}
+ if(!S.p.langs[S.act])S.act=myLangs()[0];root.style.setProperty('--c',LANGS[S.act].c);
+ $('#nav').innerHTML=TABS.map(([id,t])=>`<button class="${view===id?'on':''}" data-a="go" data-v="${id}" ${view===id?'aria-current="page"':''}>${t}</button>`).join('');
+ $('#app').innerHTML=({today,plan,words,lib,jr,me})[view]()+`<p class="sm sub" style="margin-top:22px">${Sync.label()}</p>`;
+ const q=$('#q');if(q)q.oninput=e=>{filt.q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
+ const vm=$('#vm');if(vm)vm.onkeydown=e=>{if(e.key==='Enter')$('[data-a=addw]').click()};
+ const jt=$('#jt');if(jt){const sv=()=>{const k=S.act+'|'+D();S.jr[k]={t:jt.value,u:now()};touch('journal_entries',k);const x=$('#js');if(x)x.textContent=Sync.label()};jt.oninput=()=>{clearTimeout(jt.h);jt.h=setTimeout(sv,500)};jt.onblur=()=>{sv();checkWins()}}
+ const rt=$('#rt');if(rt){const sr=()=>{const w=Math.floor(Date.now()/6048e5);S.rf[w]={t:rt.value,u:now()};touch('reflections',w)};rt.oninput=()=>{clearTimeout(rt.h);rt.h=setTimeout(sr,500)};rt.onblur=()=>{sr();checkWins()}}
+ const im=$('#imp');if(im)im.onchange=e=>importFile(e.target.files[0])}
+function importFile(f){if(!f)return;const r=new FileReader();r.onerror=()=>toast('Could not read that file.');r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(e){return toast('That is not a valid backup file.')}
+ if(!ok(o))return toast('That file is not a Language Hub backup.');const d=Object.keys(o.log).length;
+ ask('Load this backup?',`It has ${Object.keys(o.p.langs).length} language(s) and ${d} study day(s). It will replace what is on this device.`,'Load backup',()=>{o.jr=o.jr||{};o.vw=o.vw||{};o.cd=o.cd||{};o.rf=o.rf||{};S=o;checkWins(true);Store.save();view='today';render();toast('Backup loaded.')})};r.readAsText(f)}
+const A={
+ go:v=>{view=v;scrollTo(0,0)},lang:v=>{S.act=v;touch('act',v)},
+ obl:v=>{const a=tmp.langs,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)},obv:v=>{tmp.lvl=+v},obm:v=>{tmp.mins=+v},
+ obgo:()=>{if(!tmp.langs.length)return;const u=now();tmp.langs.forEach(l=>{S.p.langs[l]={start:START[tmp.lvl],u};touch('learner_languages',l)});S.p.mins=tmp.mins;S.p.main=tmp.langs[0];S.act=tmp.langs[0];view='today';touch('profile','me')},
+ task:v=>{const k=S.act+'|'+D(),e=S.log[k]||(S.log[k]={t:{},u:0}),was=!!e.t[v];e.t[v]=was?0:credit(S.act);e.u=now();touch('daily_log',k);if(!was&&!e.c&&taskList(S.act).every(x=>e.t[x[0]])){e.c=1;touch('daily_log',k);pop('Daily quest complete!','+10 bonus XP. Streak: '+streak(S.act)+' days. Rest well, see you tomorrow.')}
+ if(!was)toast('Nice. Marked done.',()=>{e.t[v]=0;e.u=now();touch('daily_log',k);render()})},
+ month:v=>{const k=S.act+'|'+v,e=S.mo[k]||(S.mo[k]={d:0,u:0}),was=e.d;e.d=was?0:1;e.u=now();touch('month_progress',k);if(!was)pop('Boss defeated!','Unit '+v+': '+LANGS[S.act].m[v-1]+' is complete. +30 XP'+(cdN(S.act,v)===3?', and all three skills ticked.':'.'));toast(was?'Unit reopened.':'Unit '+v+' complete.',()=>{e.d=was;e.u=now();touch('month_progress',k);render()})},
+ open:v=>{tmp.open=tmp.open===+v?-1:+v},tolib:()=>{view='lib'},
+ f:(v,el)=>{filt[el.dataset.g]=v},mine:()=>{filt.mine=!filt.mine},clear:()=>{filt={cost:'all',skill:'all',mine:false,q:''}},
+ res:v=>{const e=S.res[v]||(S.res[v]={s:'',u:0});e.s=e.s===''?'using':e.s==='using'?'done':'';e.u=now();touch('resource_status',v)},
+ tog:v=>{if(S.p.langs[v]){if(myLangs().length<2)return toast('Keep at least one language on.');const o=S.p.langs[v];delete S.p.langs[v];toast(LANGS[v].n+' hidden.',()=>{S.p.langs[v]=o;render()})}else S.p.langs[v]={start:1,u:now()};touch('learner_languages',v)},
+ theme:v=>{S.p.theme=v;Store.save()},
+ signin:()=>{const em=(($('#em')||{}).value||'').trim();if(!/.+@.+\..+/.test(em)){toast('Enter a valid email address.');return}sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href.split('#')[0]}}).then(({error})=>toast(error?'Could not send the link. Please try again in a minute.':'Check your email for the sign-in link.'))},
+ signout:()=>{sb.auth.signOut()},syncnow:()=>{setTimeout(fullSync,0)},
+ why:()=>{const v=$('#why').value.trim();if(v){S.p.why=v;touch('profile','me');toast('Saved. Remember your why.')}},
+ cr:v=>{const k=S.act+'|'+D(),e=S.log[k];if(e){e.cr=+v;e.u=now();touch('daily_log',k)}},
+ cd:v=>{const[u,i]=v.split('|'),k=S.act+'|'+u+'|'+i;S.cd[k]=S.cd[k]?0:now();touch('can_dos',k);if(S.cd[k]&&cdN(S.act,u)===3)pop('Boss ready!','All three skills ticked. Mark the unit complete to defeat the boss.')},
+ ics:()=>{const t=(($('#icst')||{}).value||'19:00').replace(':','')+'00',d=D().replace(/-/g,''),x=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LanguageHub//EN','BEGIN:VEVENT','UID:langhub-daily@local','DTSTAMP:'+d+'T000000','DTSTART:'+d+'T'+t,'DURATION:PT'+S.p.mins+'M','RRULE:FREQ=DAILY','SUMMARY:Language session','END:VEVENT','END:VCALENDAR'].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'text/calendar'}));a.download='language-reminder.ics';a.click();toast('Reminder file downloaded. Open it to add it to your calendar.')},
+ addw:()=>{const w=$('#vw').value.trim(),m=$('#vm').value.trim();if(!w||!m){tmp.pv=[w,m];toast('Enter the word and its meaning.');return}tmp.pv=null;const i=now().toString(36)+Math.random().toString(36).slice(2,5);S.vw[i]={l:S.act,w,m,box:0,due:D(),u:now()};touch('vocab_words',i);toast('Added “'+w+'”.');setTimeout(()=>{const x=$('#vw');if(x)x.focus()})},
+ flip:()=>{tmp.show=true},
+ know:v=>{const w=S.vw[v];w.box=Math.min(5,w.box+1);w.due=addDays(IV[w.box]);w.u=now();tmp.show=false;touch('vocab_words',v)},
+ miss:v=>{const w=S.vw[v];w.box=0;w.due=addDays(1);w.u=now();tmp.show=false;touch('vocab_words',v)},
+ delw:v=>{const w=S.vw[v];w.x=1;w.u=now();touch('vocab_words',v);toast('Deleted.',()=>{w.x=0;w.u=now();touch('vocab_words',v);render()})},
+ csv:()=>{const t=liveW(S.act).map(([i,w])=>w.w.replace(/\t/g,' ')+'\t'+w.m.replace(/\t/g,' ')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='words-'+S.act+'.txt';a.click()},
+ pace:v=>{S.p.mins=+v;touch('profile','me')},main:v=>{S.p.main=v;touch('profile','me')},
+ pause:()=>{const p=S.p.pause;S.p.pause=p&&!p.to?{from:p.from,to:D()}:{from:D(),to:null};touch('profile','me');toast(S.p.pause.to?'Welcome back.':'Paused. Take your time.')},
+ stuck:()=>ask('Feeling stuck?','Missed some days? Do one easy review task, then pick up where you left off. Nothing is lost. If it feels too hard, open Plan and go back a month. If it feels too easy, skip ahead.','Got it',()=>{}),
+ exp:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='language-hub-'+D()+'.json';a.click();toast('Backup downloaded.')},
+ reset:()=>ask('Start over?','This erases all progress on this device. Download a backup first if you might want it back.','Erase everything',()=>{S=blank();Store.save();tmp={langs:[],lvl:1,mins:20};render()})};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;(A[el.dataset.a]||(()=>{}))(el.dataset.v,el);checkWins();render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').style.display='none'});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+S=Store.load();render();initSB();
+</script>
+</body>
+</html>
